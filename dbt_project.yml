@@ -1,0 +1,25 @@
+name: 'egy_shipping_dbt'
+version: '1.0.0'
+config-version: 2
+
+# Link this project to the profile we defined 
+profile: 'egy_shipping_profile'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  egy_shipping_dbt:
+    # Configurations for our models
+    staging:
+      +materialized: table # Staging models will be built as views for performance
+    marts:
+      +materialized: table # Final analytical models will be built as physical tables

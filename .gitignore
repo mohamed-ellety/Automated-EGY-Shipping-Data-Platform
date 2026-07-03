@@ -1,0 +1,26 @@
+# Database
+*.db
+*.db.wal
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Airflow Logs & Instance files
+logs/
+dags/__pycache__/
+*.pid
+*.local
+
+# dbt artifacts (can be regenerated, no need to commit)
+target/
+dbt_packages/
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables (just in case you added a .env file later)
+.env

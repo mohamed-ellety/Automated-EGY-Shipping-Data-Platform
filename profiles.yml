@@ -1,0 +1,21 @@
+# This profile tells dbt how to connect to our local DuckDB warehouse
+egy_shipping_profile:
+  outputs:
+    dev:
+      type: duckdb
+      # Path to the local database file (stored in our shared volume)
+      path: /opt/airflow/dags_folder/egy_shipping_warehouse.db
+      
+      # Extensions needed for DuckDB to read from S3/MinIO
+      extensions:
+        - httpfs
+        - aws
+        
+      # Configuration for local MinIO/S3 connection inside DuckDB
+      settings:
+        s3_endpoint: "minio:9000" # Using container name because dbt runs inside docker network
+        s3_access_key_id: "minioadmin"
+        s3_secret_access_key: "minioadmin"
+        s3_use_ssl: false
+        s3_url_style: "path"
+  target: dev
